@@ -83,4 +83,9 @@ PPU_FUNC(sub_009BC6C0) { // (): hands the prepared mix to the SPUs
         kz_log("surround: the mix had channel mask %02X, set to %02X for %u channels", has, ld32(g_mem + 0x01092D80 + 0x20), set);
     }
     orig_009BC6C0(ctx, base);
+    // ---- enable Debug Options in the pause menu (v1.29: sub_00B336F4 returns 1 instead of 0)
+PPU_FUNC(orig_00B336F4); PPU_FUNC(sub_00B336F4);
+PPU_FUNC(sub_00B336F4) {
+    ctx.r[3] = 1;
 }
+
